@@ -31,7 +31,7 @@ def process():
         )
 
 
-def serve():
+def serve(reload: bool):
     scheduler = BackgroundScheduler()
     scheduler.add_job(process, "interval", minutes=1)
     scheduler.start()
@@ -42,8 +42,8 @@ def serve():
             host="0.0.0.0",
             port=5961,
             log_level="info",
-            reload=True,
-            reload_dirs=["./beacon"],
+            reload=reload,
+            reload_dirs=["./beacon"] if reload else None,
         )
     finally:
         scheduler.shutdown()
@@ -103,7 +103,12 @@ def main():
     parser = argparse.ArgumentParser()
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("process", help="Scan for events and notify users")
-    subparsers.add_parser("serve", help="Serve HTTP requests")
+    serve_parser = subparsers.add_parser("serve", help="Serve HTTP requests")
+    serve_parser.add_argument(
+        "--reload",
+        action="store_true",
+        help="Restart when the code changes (for development)",
+    )
     subparsers.add_parser("clear_cache", help="Clear the Redis cache")
     sync_parser = subparsers.add_parser(
         "sync_boundaries", help="Sync parish boundaries from GeoJSON file"
@@ -113,7 +118,7 @@ def main():
     args = parser.parse_args()
     command_funcs = {
         "process": process,
-        "serve": serve,
+        "serve": lambda: serve(args.reload),
         "clear_cache": clear_cache,
         "sync_boundaries": lambda: sync_boundaries(args.path),
     }

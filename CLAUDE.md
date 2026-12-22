@@ -19,7 +19,7 @@ We are using reactstrap for UX.
 
 within the root directory:
 
-- source .env_local && uv run beacon serve: start the development webserver
+- source .env_local && uv run beacon serve --reload: start the development webserver
 
 ## Code style
 
