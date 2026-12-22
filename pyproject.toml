@@ -3,18 +3,18 @@ name = "beacon"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "alembic>=1.20.0",
-    "apscheduler>=3.11.3",
+    "alembic>=1.20.1",
+    "apscheduler>=3.11.4",
     "asyncpg>=0.32.0",
-    "black>=26.10.1",
+    "black>=26.12.0",
     "fastapi-users[oauth,sqlalchemy]>=15.0.5",
-    "mailgun>=1.9.1",
+    "mailgun>=1.12.0",
     "psycopg2>=2.9.13",
-    "pydantic-settings>=2.16.0",
-    "redis>=8.1.0",
-    "ruff>=0.17.1",
+    "pydantic-settings>=2.16.4",
+    "redis>=8.2.1",
+    "ruff>=0.17.8",
     "shapely>=2.2.0",
-    "uvicorn>=0.54.0",
+    "uvicorn>=0.58.0",
 ]
 
 [project.scripts]
