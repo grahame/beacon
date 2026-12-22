@@ -172,11 +172,17 @@ class ParishMessages:
                     lines += parish_lines
 
             if lines:
-                send_message(
-                    user,
-                    "\n".join(lines),
-                    "Emergency warning: {}".format("; ".join(sorted(parishes))),
-                )
+                try:
+                    send_message(
+                        user,
+                        "\n".join(lines),
+                        "Emergency warning: {}".format("; ".join(sorted(parishes))),
+                    )
+                except Exception:
+                    # don't mark these as sent, so that they're tried again on the next
+                    # run, and carry on so one failure doesn't hold up everyone else
+                    logger.exception("unable to send email to {}".format(user))
+                    continue
 
             for key in keys:
                 redis_client.set(key, 1)

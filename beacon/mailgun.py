@@ -10,8 +10,8 @@ client = Client(auth=("api", settings.mailgun_api_key))
 
 
 def send_message(to, text, subject):
-    logger.info("email sent to {}".format(to))
-    client.messages.create(
+    """raises an exception if Mailgun doesn't accept the email"""
+    response = client.messages.create(
         {
             "from": "no-reply@mg.theol.au",
             "to": to,
@@ -21,3 +21,5 @@ def send_message(to, text, subject):
         },
         domain="mg.theol.au",
     )
+    response.raise_for_status()
+    logger.info("email sent to {}".format(to))
