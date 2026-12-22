@@ -5,8 +5,6 @@ import App from "./App";
 describe("App", () => {
     it("renders the button", () => {
         render(<App />);
-        expect(
-            screen.getByRole("button", { name: /insert the app here/i })
-        ).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: /insert the app here/i })).toBeInTheDocument();
     });
 });
