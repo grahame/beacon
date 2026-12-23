@@ -1,8 +1,7 @@
 #!/bin/bash
 
-alembic upgrade head
+# don't start on an out of date schema: Docker restarts us to try again
+set -e
 
-while true; do
-    beacon serve
-    sleep 60
-done
+alembic upgrade head
+exec beacon serve
